@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S# Pro — 한국 각본을 위한 Mac 앱</title>
+<meta name="description" content="씬 머리, 지문, 대사. 한국 드라마·영화 대본 형식이 쓰는 대로 맞춰지는 Mac 각본 앱. 원고는 내 Mac에만.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="S# Pro — 한국 각본을 위한 Mac 앱">
+<meta property="og:description" content="쓰는 대로, 각본이 됩니다. 무료 베타.">
+<meta property="og:image" content="img/app-light.webp">
+<style>
+:root{
+  --bg:#fbfbfd;--fg:#1d1d1f;--dim:#6e6e73;--faint:#86868b;--line:#d2d2d7;--card:#ffffff;--accent:#0071e3;--accent-h:#0077ed;
+  --shadow:0 30px 80px -20px rgba(0,0,0,.28),0 0 0 1px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#000;--fg:#f5f5f7;--dim:#a1a1a6;--faint:#86868b;--line:#38383d;--card:#161617;--accent:#2997ff;--accent-h:#47a6ff;
+    --shadow:0 30px 80px -20px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.08)}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif;
+  letter-spacing:-.01em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* 위 막대 */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+header .wrap{display:flex;align-items:center;height:52px;gap:10px}
+header img{width:26px;height:26px}
+header b{font-size:17px;font-weight:600;letter-spacing:-.02em}
+header nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
+header nav a{color:var(--dim)}
+header nav a:hover{color:var(--fg);text-decoration:none}
+header .get{background:var(--accent);color:#fff;padding:4px 13px;border-radius:999px;font-size:13px}
+header .get:hover{background:var(--accent-h);color:#fff}
+
+/* 첫 화면 */
+.hero{text-align:center;padding:84px 0 40px}
+.hero .icon{width:96px;height:96px;margin:0 auto 22px;display:block}
+.hero h1{font-size:clamp(32px,6.4vw,64px);line-height:1.1;letter-spacing:-.035em;font-weight:700;margin:0 0 16px;text-wrap:balance}
+.hero p.lede{font-size:clamp(18px,2.2vw,22px);color:var(--dim);max-width:640px;margin:0 auto 32px;text-wrap:balance}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;font-size:17px;font-weight:500;padding:13px 26px;border-radius:999px}
+.dl:hover{background:var(--accent-h);text-decoration:none}
+.dl svg{width:18px;height:18px}
+.meta{margin-top:14px;font-size:13px;color:var(--faint)}
+.shot{margin:56px auto 0;max-width:1080px;padding:0 24px}
+.shot picture,.shot img{display:block;width:100%;height:auto;border-radius:14px}
+.shot img{box-shadow:var(--shadow)}
+
+/* 기능 */
+section{padding:88px 0 0}
+h2{font-size:clamp(30px,4.4vw,44px);letter-spacing:-.03em;line-height:1.15;margin:0 0 14px;text-align:center;text-wrap:balance}
+.sub{color:var(--dim);text-align:center;font-size:19px;max-width:620px;margin:0 auto 44px;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(236px,1fr));gap:16px}
+.card{background:var(--card);border-radius:18px;padding:26px 26px 24px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.card h3{font-size:19px;letter-spacing:-.02em;margin:0 0 8px}
+.card p{margin:0;color:var(--dim);font-size:15.5px}
+.card .ex{display:inline-block;margin-top:14px;font:14px/1.4 "Nanum Myeongjo","AppleMyungjo",serif;color:var(--fg);background:color-mix(in srgb,var(--line) 28%,transparent);padding:6px 10px;border-radius:8px}
+.card .ex mark{background:#fff176;color:#1d1d1f;padding:0 2px;border-radius:2px}
+.card .ex .k{color:var(--faint)}
+
+/* 원고는 내 Mac에만 */
+.privacy{text-align:center}
+.privacy .lock{width:44px;height:44px;margin:0 auto 18px;display:block;color:var(--fg)}
+.points{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:8px}
+.points span{font-size:15px;padding:8px 15px;border-radius:999px;background:var(--card);border:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+
+/* 설치 */
+.steps{counter-reset:s;list-style:none;margin:0 auto;padding:0;max-width:640px}
+.steps li{counter-increment:s;position:relative;padding:0 0 22px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-size:15px;font-weight:600;display:grid;place-items:center}
+.steps b{font-weight:600}
+.steps p{margin:2px 0 0;color:var(--dim);font-size:15.5px}
+.req{max-width:640px;margin:22px auto 0;font-size:14px;color:var(--faint);text-align:center}
+
+footer{margin-top:110px;padding:28px 0 44px;border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent);font-size:12.5px;color:var(--faint)}
+footer p{margin:4px 0}
+
+@media (max-width:640px){
+  header nav a:not(.get){display:none}
+  .hero{padding-top:56px}
+  .shot{margin-top:40px}
+  section{padding-top:68px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="img/icon.svg" alt="">
+    <b>S# Pro</b>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#privacy">원고 보호</a>
+      <a href="#install">설치</a>
+      <a class="get" href="#download">받기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap" id="download">
+    <img class="icon" src="img/icon.svg" alt="S# Pro 아이콘">
+    <h1>쓰는 대로, 각본이 됩니다.</h1>
+    <p class="lede">씬 머리, 지문, 대사. 한국 드라마·영화 대본 형식이 알아서 맞춰지는 Mac 각본 앱.</p>
+    <a class="dl" id="dl" href="https://github.com/iObnes/screenplay-releases/releases/latest">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16.5h12"/></svg>
+      Mac용 무료로 받기
+    </a>
+    <div class="meta" id="meta">무료 베타 · macOS 11 이상 · Apple 실리콘·Intel</div>
+  </div>
+  <div class="shot">
+    <picture>
+      <source srcset="img/app-dark.webp" media="(prefers-color-scheme: dark)">
+      <img src="img/app-light.webp" width="2720" height="1640" alt="S# Pro로 쓴 원고 화면: 왼쪽에 씬 목록, 가운데 종이에 씬 머리·지문·대사">
+    </picture>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <h2>각본에만 집중하도록.</h2>
+      <p class="sub">형식은 앱이 맞추고, 정리는 앱이 해요. 당신은 장면만 쓰면 돼요.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>한국 대본 형식 그대로</h3>
+          <p>씬 번호, 인물과 대사 나란히, 지문 들여쓰기까지 쓰는 대로 맞춰져요. 공모전·제작사 규정에 맞게 글꼴과 여백도 바꿀 수 있어요.</p>
+          <span class="ex">S#3. 편의점 / 밤</span>
+        </div>
+        <div class="card">
+          <h3>씬 머리만 쓰면 정리 끝</h3>
+          <p>장소·세부 장소·시간을 알아서 나눠요. '종찬의 집'과 '낮'처럼 원하는 조합만 골라 볼 수 있어요.</p>
+          <span class="ex">종찬의 집 <span class="k">›</span> 안방 <span class="k">·</span> 새벽</span>
+        </div>
+        <div class="card">
+          <h3>인물 이름은 초성으로</h3>
+          <p>ㅈㅎ만 쳐도 지훈이 떠요. 목소리만 들리는 (E), 전화 너머 목소리 (F)도 알아서 제안해요.</p>
+          <span class="ex">ㅈㅎ <span class="k">→</span> 지훈 · 지훈(E)</span>
+        </div>
+        <div class="card">
+          <h3>배우용 대본</h3>
+          <p>인물을 고르면 그 사람의 대사에 형광펜이 칠해진 대본이 나와요. 여러 명이면 한 번에 사람마다 따로.</p>
+          <span class="ex">지훈 &nbsp;<mark>이거 하나만 할게요.</mark></span>
+        </div>
+        <div class="card">
+          <h3>한글·워드·PDF로</h3>
+          <p>한글(.hwpx), 워드(.docx), PDF로 내보내고 Pages에서 바로 열 수 있어요. 받는 사람의 프로그램 그대로.</p>
+        </div>
+        <div class="card">
+          <h3>기기 안의 AI 교정</h3>
+          <p>Apple Intelligence가 Mac 안에서 맞춤법을 살펴요. 인물의 말투인 대사는 그대로 두고, 지문부터.</p>
+        </div>
+        <div class="card">
+          <h3>자동 저장과 버전 기록</h3>
+          <p>쓰는 동안 저절로 저장되고, 10분마다 기록이 남아요. 어제의 원고로 언제든 되돌릴 수 있어요.</p>
+        </div>
+        <div class="card">
+          <h3>아이폰에서 읽기</h3>
+          <p>저장할 때마다 iCloud에 PDF 사본을 만들어 둬요. 이동 중에도 아이폰으로 원고를 읽을 수 있어요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy" class="privacy">
+    <div class="wrap">
+      <svg class="lock" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="19" width="26" height="19" rx="4"/><path d="M15 19v-5a7 7 0 0 1 14 0v5"/></svg>
+      <h2>원고는 내 Mac에만.</h2>
+      <p class="sub">계정도, 서버도 없어요. 원고는 Mac 안의 파일로만 저장되고, 인터넷으로 보내지 않아요. AI 교정도 Mac 안에서 끝나요.</p>
+      <div class="points"><span>회원 가입 없음</span><span>원고 업로드 없음</span><span>인터넷 없이 집필</span><span>내 폴더의 파일</span></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <h2>설치</h2>
+      <p class="sub">처음 한 번만 아래처럼 열어 주세요. 그다음부터는 앱이 새 버전을 알려 줘요.</p>
+      <ol class="steps">
+        <li><b>받은 파일을 열고, S# Pro를 응용 프로그램 폴더로 끌어다 놓아요.</b></li>
+        <li><b>S# Pro를 열어요.</b><p>'확인할 수 없다'는 창이 뜨면 '완료'를 눌러 닫아요. 지금은 무료 베타라 애플 개발자 인증 전이어서 그래요.</p></li>
+        <li><b>시스템 설정 › 개인정보 보호 및 보안으로 가요.</b><p>아래쪽 'S# Pro' 옆의 '그래도 열기'를 누르고 암호를 넣으면 열려요.</p></li>
+      </ol>
+      <p class="req">macOS 11 이상 · Apple 실리콘·Intel Mac 공용 · AI 교정은 Apple Intelligence를 켠 Apple 실리콘 Mac(macOS 26 이상)에서</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 S# Pro</p>
+    <p>본 제품은 한글과컴퓨터의 한글 문서 파일(.hwp) 공개 문서를 참고하여 개발하였습니다. 사용한 오픈소스와 라이선스는 앱 메뉴 › 오픈소스 라이선스에서 볼 수 있어요.</p>
+  </div>
+</footer>
+
+<script>
+// 받기 단추: 최신 릴리스의 .dmg로 바로 연결(실패하면 릴리스 페이지로)
+(async () => {
+  try {
+    const r = await fetch("https://api.github.com/repos/iObnes/screenplay-releases/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+    if (!r.ok) return;
+    const j = await r.json();
+    const dmg = (j.assets || []).find((a) => /\.dmg$/i.test(a.name));
+    if (dmg) document.getElementById("dl").href = dmg.browser_download_url;
+    const v = (j.tag_name || "").replace(/^v/, "");
+    if (v) document.getElementById("meta").textContent = `무료 베타 ${v} · macOS 11 이상 · Apple 실리콘·Intel`;
+  } catch {}
+})();
+</script>
+</body>
+</html>
